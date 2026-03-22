@@ -1,0 +1,26 @@
+[Unit]
+Description=monitord - Daemon de monitoreo de CPU, memoria y disco
+After=network.target
+
+[Service]
+Type=simple
+User=monitord
+Group=monitord
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /usr/local/bin/monitord.py --config /etc/monitord/config.conf --log-file /var/log/monitord/monitord.log
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+
+# Hardening básico
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/log/monitord
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
